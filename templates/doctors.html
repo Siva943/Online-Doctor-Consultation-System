@@ -1,0 +1,49 @@
+{% extends "home.html" %}
+{% block main %}
+ 
+ <!--? Team Start -->
+  <div class="team-area section-padding20">
+    <div class="container">
+        <!-- Section Tittle -->
+        <div class="row justify-content-center">
+            <div class="col-lg-6">
+                <div class="section-tittle text-center mb-100">
+                    <span>Our Doctors</span>
+                    <h2>Available Doctors</h2>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <!-- single Tem -->
+             {% for i in doctors %}
+               
+            <div class="col-xl-4 col-lg-4 col-md-6 col-sm-">
+                <div class="single-team mb-30">
+                    <div class="team-img">
+                        <img src="/{{i.profile_image}}" alt="" style="height: 450px;">
+                    </div>
+                    <div class="team-caption">
+                        <h3><a href="#">Dr. {{i.full_name}}</a></h3>
+                        <span style="font-weight: bolder; color: black;">{{i.specialization}}</span>
+                        <span style="font-weight: bolder; color: black; margin-top: -20px;">{{i.experience}} Years Experience</span>
+                        {% if login == 'Patient' %}
+                          
+                        <!-- Team social -->
+                        <div class="team-social">
+                            <a href="{% url 'bookappointment' i.id %}"><button class="btn btn-primary">Book Appointment</button></a>
+                    
+                        </div>
+                        {% endif %}
+
+                    </div>
+                </div>
+            </div>
+
+            {% endfor %}
+
+           
+        </div>
+    </div>
+</div>
+
+{% endblock %}
